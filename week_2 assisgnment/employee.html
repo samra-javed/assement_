@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VerveAI Employee Directory</title>
+
+</head>
+
+<body>
+
+    <h1>VerveAI.co Employee Directory</h1>
+
+    <h3 id="totalEmployees"></h3>
+
+    <!-- Search Employee -->
+    <input
+        type="text"
+        id="search"
+        placeholder="Search employee by name..."
+        oninput="displayEmployees()"
+    >
+
+    <!-- Department Filter -->
+    <select id="departmentFilter" onchange="displayEmployees()">
+
+        <option value="All">All Departments</option>
+        <option value="Engineering">Engineering</option>
+        <option value="Marketing">Marketing</option>
+        <option value="Human Resources">Human Resources</option>
+
+    </select>
+
+    <br><br>
+
+    <!-- Employee List -->
+    <div id="employeeList"></div>
+
+
+    <script>
+
+        // Employee information stored in an array of objects
+
+        const employees = [
+
+            {
+                name: "John",
+                department: "Engineering",
+                position: "Frontend Developer"
+            },
+
+            {
+                name: "Sarah",
+                department: "Marketing",
+                position: "Marketing Officer"
+            },
+
+            {
+                name: "David",
+                department: "Engineering",
+                position: "Backend Developer"
+            },
+
+            {
+                name: "Mary",
+                department: "Human Resources",
+                position: "HR Assistant"
+            }
+
+        ];
+
+
+        // Function to display employees
+
+        function displayEmployees() {
+
+            // Get search input
+            let searchValue = document.getElementById("search").value.toLowerCase();
+
+            // Get selected department
+            let departmentValue = document.getElementById("departmentFilter").value;
+
+            // Get employee list container
+            let employeeList = document.getElementById("employeeList");
+
+            // Clear previous employees
+            employeeList.innerHTML = "";
+
+
+            // Filter employees by name and department
+
+            let filteredEmployees = employees.filter(function(employee) {
+
+                let matchesName = employee.name.toLowerCase().includes(searchValue);
+
+                let matchesDepartment =
+                    departmentValue === "All" ||
+                    employee.department === departmentValue;
+
+                return matchesName && matchesDepartment;
+
+            });
+
+
+            // Display total employees
+
+            document.getElementById("totalEmployees").innerHTML =
+                "Total Employees: " + filteredEmployees.length;
+
+
+            // Check if no employee matches
+
+            if (filteredEmployees.length === 0) {
+
+                employeeList.innerHTML = "<p>No employees found!</p>";
+
+                return;
+
+            }
+
+
+            // Loop through employees and display their information
+
+            filteredEmployees.forEach(function(employee) {
+
+                employeeList.innerHTML +=
+
+                    "<div>" +
+                    "<h3>" + employee.name + "</h3>" +
+                    "<p>Department: " + employee.department + "</p>" +
+                    "<p>Position: " + employee.position + "</p>" +
+                    "<hr>" +
+                    "</div>";
+
+            });
+
+        }
+
+
+        // Display all employees when page loads
+
+        displayEmployees();
+
+    </script>
+
+</body>
+
+</html>

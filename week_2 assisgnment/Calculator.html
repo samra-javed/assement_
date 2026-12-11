@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Learner Performance Calculator</title>
+</head>
+
+<body>
+
+    <h1>Learner Performance Calculator</h1>
+
+    <label>Learner Name:</label>
+    <input type="text" id="name">
+    <br><br>
+
+    <label>Module 1 Marks:</label>
+    <input type="number" id="m1">
+    <br><br>
+
+    <label>Module 2 Marks:</label>
+    <input type="number" id="m2">
+    <br><br>
+
+    <label>Module 3 Marks:</label>
+    <input type="number" id="m3">
+    <br><br>
+
+    <button onclick="calculateResult()">Calculate</button>
+
+    <h2 id="error" style="color:red;"></h2>
+
+    <div id="result"></div>
+
+
+    <script>
+
+        function calculateResult() {
+
+            // Get learner name
+            let name = document.getElementById("name").value.trim();
+
+            // Get module marks
+            let m1 = document.getElementById("m1").value;
+            let m2 = document.getElementById("m2").value;
+            let m3 = document.getElementById("m3").value;
+
+            let error = document.getElementById("error");
+            let result = document.getElementById("result");
+
+            error.innerHTML = "";
+            result.innerHTML = "";
+
+            // Check name
+            if (name === "") {
+                error.innerHTML = "Please enter learner's name.";
+                return;
+            }
+
+            // Check empty marks
+            if (m1 === "" || m2 === "" || m3 === "") {
+                error.innerHTML = "Please enter marks for all modules.";
+                return;
+            }
+
+            // Convert marks into numbers
+            m1 = Number(m1);
+            m2 = Number(m2);
+            m3 = Number(m3);
+
+            // Validate marks
+            if (
+                !Number.isFinite(m1) ||
+                !Number.isFinite(m2) ||
+                !Number.isFinite(m3) ||
+                m1 < 0 || m1 > 100 ||
+                m2 < 0 || m2 > 100 ||
+                m3 < 0 || m3 > 100
+            ) {
+                error.innerHTML =
+                    "Invalid marks! Enter marks between 0 and 100.";
+                return;
+            }
+
+            // Calculate total
+            let total = m1 + m2 + m3;
+
+            // Calculate average
+            let average = total / 3;
+
+            // Calculate grade
+            let grade;
+
+            if (average >= 80) {
+                grade = "A";
+            }
+            else if (average >= 70) {
+                grade = "B";
+            }
+            else if (average >= 60) {
+                grade = "C";
+            }
+            else if (average >= 50) {
+                grade = "D";
+            }
+            else {
+                grade = "F";
+            }
+
+            // Display result on webpage
+            result.innerHTML =
+                "<h2>Learner Result Summary</h2>" +
+                "<p>Learner Name: " + name + "</p>" +
+                "<p>Total Marks: " + total + "/300</p>" +
+                "<p>Average: " + average.toFixed(2) + "%</p>" +
+                "<p>Grade: " + grade + "</p>";
+
+        }
+
+    </script>
+
+</body>
+</html>
